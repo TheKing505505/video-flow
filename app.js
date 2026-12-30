@@ -26,7 +26,11 @@
   const openChatBtn = $('openChatBtn');
   const closeAuthBtn = $('closeAuthBtn');
   const minimizeBtn = $('minimizeBtn');
-  let panelOpen = false;
+  const isPopup = new URLSearchParams(window.location.search).get("popup") === "1";
+
+let panelOpen = isPopup;
+
+document.body.classList.toggle("popup-mode", isPopup);
 
   let isRegisterMode = false;
   let isRegistering = false;
@@ -63,11 +67,21 @@
     openChatBtn.classList.remove('hidden');
   }
 
-  openChatBtn.addEventListener('click', () => {
-    panelOpen = true;
-    if (currentUser && currentProfile) showChat();
-    else showAuth();
-  });
+openChatBtn.addEventListener("click", () => {
+    const popupUrl = new URL(window.location.href);
+
+    popupUrl.searchParams.set("popup", "1");
+
+    const chatWindow = window.open(
+        popupUrl.toString(),
+        "RobloxMiniChat",
+        "popup=yes,width=370,height=540,resizable=yes,scrollbars=no"
+    );
+
+    if (!chatWindow) {
+        alert("Trình duyệt đã chặn cửa sổ phụ. Hãy cho phép Pop-ups cho website này nhé!");
+    }
+});
   closeAuthBtn.addEventListener('click', minimizePanel);
   minimizeBtn.addEventListener('click', minimizePanel);
 

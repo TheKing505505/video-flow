@@ -29,7 +29,11 @@
   const isPopup = new URLSearchParams(window.location.search).get("popup") === "1";
 
 let panelOpen = isPopup;
-
+if (!isPopup) {
+    document.body.classList.remove("popup-mode");
+} else {
+    document.body.classList.add("popup-mode");
+}
 document.body.classList.toggle("popup-mode", isPopup);
 
   let isRegisterMode = false;

@@ -154,3 +154,14 @@ body.popup-mode .auth-card {
     border-radius: 0;
     box-sizing: border-box;
 }
+/* Trang chính chỉ hiện nút mở chat */
+body:not(.popup-mode) .chat-card,
+body:not(.popup-mode) .auth-card {
+    display: none !important;
+}
+
+/* Cửa sổ phụ hiển thị chat toàn màn hình */
+body.popup-mode .chat-card,
+body.popup-mode .auth-card {
+    display: flex;
+}

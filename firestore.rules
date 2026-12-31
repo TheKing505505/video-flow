@@ -1,0 +1,186 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+
+
+
+    function appendsExactlyOneMessage() {
+      let oldMessages = resource.data.messages;
+      let newMessages = request.resource.data.messages;
+      return oldMessages is list
+        && newMessages is list
+        && (
+          (oldMessages.size() < 50
+            && newMessages.size() == oldMessages.size() + 1
+            && (oldMessages.size() <= 0 || newMessages[0] == oldMessages[0])
+        && (oldMessages.size() <= 1 || newMessages[1] == oldMessages[1])
+        && (oldMessages.size() <= 2 || newMessages[2] == oldMessages[2])
+        && (oldMessages.size() <= 3 || newMessages[3] == oldMessages[3])
+        && (oldMessages.size() <= 4 || newMessages[4] == oldMessages[4])
+        && (oldMessages.size() <= 5 || newMessages[5] == oldMessages[5])
+        && (oldMessages.size() <= 6 || newMessages[6] == oldMessages[6])
+        && (oldMessages.size() <= 7 || newMessages[7] == oldMessages[7])
+        && (oldMessages.size() <= 8 || newMessages[8] == oldMessages[8])
+        && (oldMessages.size() <= 9 || newMessages[9] == oldMessages[9])
+        && (oldMessages.size() <= 10 || newMessages[10] == oldMessages[10])
+        && (oldMessages.size() <= 11 || newMessages[11] == oldMessages[11])
+        && (oldMessages.size() <= 12 || newMessages[12] == oldMessages[12])
+        && (oldMessages.size() <= 13 || newMessages[13] == oldMessages[13])
+        && (oldMessages.size() <= 14 || newMessages[14] == oldMessages[14])
+        && (oldMessages.size() <= 15 || newMessages[15] == oldMessages[15])
+        && (oldMessages.size() <= 16 || newMessages[16] == oldMessages[16])
+        && (oldMessages.size() <= 17 || newMessages[17] == oldMessages[17])
+        && (oldMessages.size() <= 18 || newMessages[18] == oldMessages[18])
+        && (oldMessages.size() <= 19 || newMessages[19] == oldMessages[19])
+        && (oldMessages.size() <= 20 || newMessages[20] == oldMessages[20])
+        && (oldMessages.size() <= 21 || newMessages[21] == oldMessages[21])
+        && (oldMessages.size() <= 22 || newMessages[22] == oldMessages[22])
+        && (oldMessages.size() <= 23 || newMessages[23] == oldMessages[23])
+        && (oldMessages.size() <= 24 || newMessages[24] == oldMessages[24])
+        && (oldMessages.size() <= 25 || newMessages[25] == oldMessages[25])
+        && (oldMessages.size() <= 26 || newMessages[26] == oldMessages[26])
+        && (oldMessages.size() <= 27 || newMessages[27] == oldMessages[27])
+        && (oldMessages.size() <= 28 || newMessages[28] == oldMessages[28])
+        && (oldMessages.size() <= 29 || newMessages[29] == oldMessages[29])
+        && (oldMessages.size() <= 30 || newMessages[30] == oldMessages[30])
+        && (oldMessages.size() <= 31 || newMessages[31] == oldMessages[31])
+        && (oldMessages.size() <= 32 || newMessages[32] == oldMessages[32])
+        && (oldMessages.size() <= 33 || newMessages[33] == oldMessages[33])
+        && (oldMessages.size() <= 34 || newMessages[34] == oldMessages[34])
+        && (oldMessages.size() <= 35 || newMessages[35] == oldMessages[35])
+        && (oldMessages.size() <= 36 || newMessages[36] == oldMessages[36])
+        && (oldMessages.size() <= 37 || newMessages[37] == oldMessages[37])
+        && (oldMessages.size() <= 38 || newMessages[38] == oldMessages[38])
+        && (oldMessages.size() <= 39 || newMessages[39] == oldMessages[39])
+        && (oldMessages.size() <= 40 || newMessages[40] == oldMessages[40])
+        && (oldMessages.size() <= 41 || newMessages[41] == oldMessages[41])
+        && (oldMessages.size() <= 42 || newMessages[42] == oldMessages[42])
+        && (oldMessages.size() <= 43 || newMessages[43] == oldMessages[43])
+        && (oldMessages.size() <= 44 || newMessages[44] == oldMessages[44])
+        && (oldMessages.size() <= 45 || newMessages[45] == oldMessages[45])
+        && (oldMessages.size() <= 46 || newMessages[46] == oldMessages[46])
+        && (oldMessages.size() <= 47 || newMessages[47] == oldMessages[47])
+        && (oldMessages.size() <= 48 || newMessages[48] == oldMessages[48])
+        && (oldMessages.size() <= 49 || newMessages[49] == oldMessages[49]))
+          ||
+          (oldMessages.size() == 50
+            && newMessages.size() == 50
+            && newMessages[0] == oldMessages[1]
+        && newMessages[1] == oldMessages[2]
+        && newMessages[2] == oldMessages[3]
+        && newMessages[3] == oldMessages[4]
+        && newMessages[4] == oldMessages[5]
+        && newMessages[5] == oldMessages[6]
+        && newMessages[6] == oldMessages[7]
+        && newMessages[7] == oldMessages[8]
+        && newMessages[8] == oldMessages[9]
+        && newMessages[9] == oldMessages[10]
+        && newMessages[10] == oldMessages[11]
+        && newMessages[11] == oldMessages[12]
+        && newMessages[12] == oldMessages[13]
+        && newMessages[13] == oldMessages[14]
+        && newMessages[14] == oldMessages[15]
+        && newMessages[15] == oldMessages[16]
+        && newMessages[16] == oldMessages[17]
+        && newMessages[17] == oldMessages[18]
+        && newMessages[18] == oldMessages[19]
+        && newMessages[19] == oldMessages[20]
+        && newMessages[20] == oldMessages[21]
+        && newMessages[21] == oldMessages[22]
+        && newMessages[22] == oldMessages[23]
+        && newMessages[23] == oldMessages[24]
+        && newMessages[24] == oldMessages[25]
+        && newMessages[25] == oldMessages[26]
+        && newMessages[26] == oldMessages[27]
+        && newMessages[27] == oldMessages[28]
+        && newMessages[28] == oldMessages[29]
+        && newMessages[29] == oldMessages[30]
+        && newMessages[30] == oldMessages[31]
+        && newMessages[31] == oldMessages[32]
+        && newMessages[32] == oldMessages[33]
+        && newMessages[33] == oldMessages[34]
+        && newMessages[34] == oldMessages[35]
+        && newMessages[35] == oldMessages[36]
+        && newMessages[36] == oldMessages[37]
+        && newMessages[37] == oldMessages[38]
+        && newMessages[38] == oldMessages[39]
+        && newMessages[39] == oldMessages[40]
+        && newMessages[40] == oldMessages[41]
+        && newMessages[41] == oldMessages[42]
+        && newMessages[42] == oldMessages[43]
+        && newMessages[43] == oldMessages[44]
+        && newMessages[44] == oldMessages[45]
+        && newMessages[45] == oldMessages[46]
+        && newMessages[46] == oldMessages[47]
+        && newMessages[47] == oldMessages[48]
+        && newMessages[48] == oldMessages[49])
+        );
+    }
+
+    function validLastMessage() {
+      let messages = request.resource.data.messages;
+      let message = messages[messages.size() - 1];
+      return messages is list
+        && messages.size() >= 1
+        && messages.size() <= 50
+        && message is map
+        && message.keys().hasAll(['id', 'uid', 'username', 'text', 'createdAt'])
+        && message.keys().hasOnly(['id', 'uid', 'username', 'text', 'createdAt'])
+        && message.uid == request.auth.uid
+        && message.username == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
+        && message.id is string
+        && message.id.size() >= 1
+        && message.id.size() <= 80
+        && message.text is string
+        && message.text.size() >= 1
+        && message.text.size() <= 500
+        && message.createdAt is int;
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['uid', 'username', 'usernameLower', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'usernameLower', 'createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 18
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.createdAt is int;
+
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, update, delete: if false;
+    }
+
+    match /rooms/general {
+      allow read: if isMember();
+
+      // The room may be initialized empty, or be created with the first message.
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['messages'])
+        && request.resource.data.messages is list
+        && (request.resource.data.messages.size() == 0 || validLastMessage());
+
+      // A transaction appends exactly one message and trims the array to its latest 50 entries.
+      // Existing messages must remain in order; when full, only the oldest may be dropped.
+      allow update: if isMember()
+        && request.resource.data.keys().hasOnly(['messages'])
+        && appendsExactlyOneMessage()
+        && validLastMessage();
+
+      allow delete: if false;
+    }
+
+    // Every other collection is denied by default.
+  }
+}
